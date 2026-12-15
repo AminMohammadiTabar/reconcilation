@@ -166,6 +166,7 @@ test('golden: 18 Azar credit adjustment remains unresolved outside deposit total
  const {default: ExcelJS}=await import('exceljs');
  const workbook=new ExcelJS.Workbook(); await workbook.xlsx.load(output);
  const rows=workbook.getWorksheet('Unresolved');
+ assert.ok(rows, 'Expected Unresolved worksheet to exist');
  assert.equal(rows.rowCount,4);
  const found=Array.from({length:rows.rowCount-1},(_,i)=>rows.getRow(i+2)).find(row=>row.getCell(13).value==='TBS_CREDIT_ROW_REQUIRES_REVIEW');
  assert.ok(found); assert.equal(found.getCell(3).value,'17709'); assert.equal(found.getCell(5).value,'100000000');
